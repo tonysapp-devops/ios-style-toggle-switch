@@ -1,0 +1,197 @@
+/* ================================================= */
+/* Base layout */
+/* ================================================= */
+
+body {
+  background: radial-gradient(circle at top, #1c1f2b, #0b0d13);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+.toggles {
+  display: flex;
+  gap: 40px;
+}
+
+/* ================================================= */
+/* Toggle base */
+/* ================================================= */
+
+.toggle {
+  position: relative;
+  width: 58px;
+  height: 34px;
+}
+
+.toggle input {
+  display: none;
+}
+
+/* ================================================= */
+/* Slider (glass + gradient system) */
+/* ================================================= */
+
+.slider {
+  /* color channels (OFF state) */
+  --c1: 255, 255, 255;
+  --c2: 255, 255, 255;
+  --c3: 255, 255, 255;
+
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  cursor: pointer;
+
+  background: linear-gradient(
+    135deg,
+    rgba(var(--c1), 0.18),
+    rgba(var(--c2), 0.12),
+    rgba(var(--c3), 0.18)
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.14),
+    0 10px 26px rgba(0,0,0,0.45);
+
+  transition:
+    --c1 0.7s ease,
+    --c2 0.7s ease,
+    --c3 0.7s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ================================================= */
+/* Color flow track (behind knob) */
+/* ================================================= */
+
+.slider::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  height: 26px;
+  width: 26px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(var(--c1), 0.9),
+    rgba(var(--c2), 0.9)
+  );
+
+  border-radius: 20px;
+  opacity: 0;
+  transform-origin: left center;
+  transform: scaleX(0.4);
+
+  filter: blur(6px);
+
+  transition:
+    transform 0.45s cubic-bezier(.68,-0.55,.27,1.55),
+    opacity 0.3s ease;
+}
+
+/* ================================================= */
+/* Knob */
+/* ================================================= */
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  left: 4px;
+  top: 4px;
+
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.4),
+    inset 0 0 2px rgba(255,255,255,0.8);
+
+  transition:
+    transform 0.45s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+/* ================================================= */
+/* Variant 1 — iOS Smooth Gradient */
+/* ================================================= */
+
+.ios-basic input:checked + .slider {
+  --c1: 76, 217, 100;
+  --c2: 94, 252, 141;
+  --c3: 48, 209, 88;
+}
+
+.ios-basic input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+.ios-basic input:checked + .slider::after {
+  opacity: 1;
+  transform: scaleX(2.4);
+}
+
+/* ================================================= */
+/* Variant 2 — Glow + Glass */
+/* ================================================= */
+
+.ios-glow input:checked + .slider {
+  --c1: 50, 210, 170;
+  --c2: 100, 242, 255;
+  --c3: 94, 252, 141;
+
+  box-shadow:
+    0 0 22px rgba(94,252,141,0.8),
+    inset 0 0 0 1px rgba(255,255,255,0.25);
+}
+
+.ios-glow input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+.ios-glow input:checked + .slider::after {
+  opacity: 1;
+  transform: scaleX(2.6);
+}
+
+/* ================================================= */
+/* Variant 3 — Liquid Glass */
+/* ================================================= */
+
+.ios-liquid .slider {
+  overflow: hidden;
+}
+
+.ios-liquid input:checked + .slider {
+  --c1: 60, 255, 158;
+  --c2: 29, 185, 84;
+  --c3: 15, 216, 80;
+}
+
+.ios-liquid input:checked + .slider::before {
+  transform: translateX(24px) scale(1.06);
+}
+
+.ios-liquid input:checked + .slider::after {
+  opacity: 1;
+  transform: scaleX(2.8);
+}
+
+/* ================================================= */
+/* Gradient animation */
+/* ================================================= */
+
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
